@@ -10,6 +10,11 @@ Reinforcement learning for UR arm reach and pick-and-place tasks in **NVIDIA Isa
 
 ![UR10 reach task training in Isaac Sim](docs/isaac_sim_screenshot.png)
 
+## Isaac Sim 4.5 quick check: UR10 colour pick (headless)
+The UR10 picks four coloured cubes one after another with Isaac's `PickPlaceController` and a suction gripper (`ur10_pick_by_color.py`). All four land in their own slot with 0.000 m error. `end_effector_offset` must be small (0.025 m) or the cup never grips.
+
+![UR10 colour pick](docs/ur10_pick_by_color.gif)
+
 ---
 
 ## What it does
