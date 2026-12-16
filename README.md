@@ -10,19 +10,30 @@ Reinforcement learning for UR arm reach and pick-and-place tasks in **NVIDIA Isa
 
 ![UR10 reach task training in Isaac Sim](docs/isaac_sim_screenshot.png)
 
-## Isaac Sim 4.5 quick check: UR10 colour pick (headless)
-The UR10 picks four coloured cubes one after another with Isaac's `PickPlaceController` and a suction gripper (`ur10_pick_by_color.py`). All four land in their own slot with 0.000 m error. `end_effector_offset` must be small (0.025 m) or the cup never grips.
-
-![UR10 colour pick](docs/ur10_pick_by_color.gif)
-
----
-
 ## What it does
 
 - Trains a SAC policy to control a UR10 arm to reach randomized 3-D targets in Isaac Sim
 - Multi-arm variant (`ur_reach_multi_env.py`) for parallel training across several robot instances
 - Saves checkpoints every 50k steps; best model saved automatically via `EvalCallback`
 - Runs trained policies in visual or headless mode
+
+---
+
+## Status (read this first)
+
+- The SAC reach code in this repo (`ur_reach_env.py`, `ur_reach_multi_env.py`, `train.py`) is here to run, but **no trained model and no results table are committed**. `models/best_model.zip`, used in the commands below, does not exist until you train one. I did not re-run the SAC training for this update, so no success rate is claimed.
+- The impedance, motor and VLA sections below are analysis scripts with their own plots in `docs/`; check each script's output before relying on a number.
+- The colour pick clip further down is a **separate scripted demo** (Isaac's `PickPlaceController`), not a learned policy.
+
+---
+
+## Scripted demo: UR10 colour pick (Isaac Sim 4.5, headless)
+
+The UR10 picks four coloured cubes one after another with Isaac's `PickPlaceController` and a suction gripper (`ur10_pick_by_color.py`). In this one run, with fixed cube positions, all four ended in their own slot with 0.000 m error. No learning is involved. `end_effector_offset` must be small (0.025 m), or the cup never grips. The clip is zoomed in on the arm, so the cubes are not all in frame.
+
+![UR10 colour pick](docs/ur10_pick_by_color.gif)
+
+More Isaac demos, with honest numbers, are in [isaac-sim-robots](https://github.com/darshmenon/isaac-sim-robots). The ROS 2 side of the arm is [UR3_ROS2_PICK_AND_PLACE](https://github.com/darshmenon/UR3_ROS2_PICK_AND_PLACE).
 
 ---
 
