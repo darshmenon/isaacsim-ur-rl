@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fine-tune π₀ / π₀.₅ on the local UR10 reach-contact dataset via OpenPI.
 
-Uses the OpenPI checkout at /home/asimov/openpi (its own .venv — not Isaac
+Uses the OpenPI checkout at ~/openpi (override with OPENPI_ROOT) (its own .venv — not Isaac
 Sim's .venv and not .venv312/lerobot). The UR10 data transforms live in
 openpi's ur10_policy.py + TrainConfig names pi0_ur10_reach_lora / pi0_ur10_reach.
 
@@ -28,7 +28,7 @@ args = parser.parse_args()
 with open(args.config) as f:
     cfg = yaml.safe_load(f)
 
-openpi_root = os.path.expanduser(cfg.get("openpi_root", "/home/asimov/openpi"))
+openpi_root = os.path.expanduser(os.environ.get("OPENPI_ROOT") or cfg.get("openpi_root", "~/openpi"))
 config_name = cfg["config_name"]
 exp_name = cfg.get("exp_name", "ur10_reach_v0")
 overwrite = bool(cfg.get("overwrite", True))
@@ -40,7 +40,7 @@ compute_py = os.path.join(openpi_root, "scripts", "compute_norm_stats.py")
 if not os.path.isfile(python):
     raise SystemExit(
         f"OpenPI venv not found at {python}. "
-        "Install with: cd /home/asimov/openpi && GIT_LFS_SKIP_SMUDGE=1 uv sync"
+        f"Install with: cd {openpi_root} && GIT_LFS_SKIP_SMUDGE=1 uv sync"
     )
 
 env = os.environ.copy()
