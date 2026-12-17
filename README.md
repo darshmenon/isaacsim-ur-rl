@@ -33,6 +33,12 @@ The UR10 picks four coloured cubes one after another with Isaac's `PickPlaceCont
 
 ![UR10 colour pick](docs/ur10_pick_by_color.gif)
 
+### Trained: UR10 reach (Isaac Lab stock task)
+
+`Isaac-Reach-UR10-v0`, rsl_rl PPO, 1024 environments, 200 iterations, one seed. The policy moves the end effector toward a sampled target pose. This is a recording only: no success rate or position error was measured, so there is nothing here to compare with.
+
+![UR10 reach](docs/ur10_reach.gif)
+
 More Isaac demos, with honest numbers, are in [isaac-sim-robots](https://github.com/darshmenon/isaac-sim-robots). The ROS 2 side of the arm is [UR3_ROS2_PICK_AND_PLACE](https://github.com/darshmenon/UR3_ROS2_PICK_AND_PLACE).
 
 ---
