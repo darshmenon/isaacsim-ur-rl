@@ -16,3 +16,18 @@ outputs/
 
 # local design doc, never pushed
 robocloud.md
+# local outputs and agent notes (not committed)
+out/
+*_frames/
+sweeps/
+STORY.md
+NOTES.md
+TODO.md
+COMMIT_PLAN.md
+.code-review-graph/
+.pytest_cache/
+*.pid
+*.log
+*.mp4
+*.webm
+*.mkv

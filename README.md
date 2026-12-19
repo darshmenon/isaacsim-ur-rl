@@ -10,12 +10,25 @@ Reinforcement learning for UR arm reach and pick-and-place tasks in **NVIDIA Isa
 
 ![UR10 reach task training in Isaac Sim](docs/isaac_sim_screenshot.png)
 
+**Contents**
+- [What it does](#what-it-does)
+- [Status (read this first)](#status-read-this-first)
+- [Scripted demo: UR10 colour pick (Isaac Sim 4.5)](#scripted-demo-ur10-colour-pick-isaac-sim-45)
+- [Impedance & motor analysis](#impedance--motor-analysis)
+- [Structure](#structure)
+- [Requirements](#requirements)
+- [Train](#train)
+- [Run a Trained Policy](#run-a-trained-policy)
+- [Config](#config)
+- [Force-Aware VLA Extension](#force-aware-vla-extension)
+- [Author](#author)
+
 ## What it does
 
 - Trains a SAC policy to control a UR10 arm to reach randomized 3-D targets in Isaac Sim
 - Multi-arm variant (`ur_reach_multi_env.py`) for parallel training across several robot instances
 - Saves checkpoints every 50k steps; best model saved automatically via `EvalCallback`
-- Runs trained policies in visual or headless mode
+- Runs trained policies with or without a window
 
 ---
 
@@ -27,7 +40,7 @@ Reinforcement learning for UR arm reach and pick-and-place tasks in **NVIDIA Isa
 
 ---
 
-## Scripted demo: UR10 colour pick (Isaac Sim 4.5, headless)
+## Scripted demo: UR10 colour pick (Isaac Sim 4.5)
 
 The UR10 picks four coloured cubes one after another with Isaac's `PickPlaceController` and a suction gripper (`ur10_pick_by_color.py`). In this one run, with fixed cube positions, all four ended in their own slot with 0.000 m error. No learning is involved. `end_effector_offset` must be small (0.025 m), or the cup never grips. The clip shows the whole workspace and plays at 6x speed; the slots are empty floor, so you only see them once a cube lands.
 
@@ -35,7 +48,7 @@ The UR10 picks four coloured cubes one after another with Isaac's `PickPlaceCont
 
 ### Trained: UR10 reach (Isaac Lab stock task)
 
-`Isaac-Reach-UR10-v0`, rsl_rl PPO, 1024 environments, 200 iterations, one seed. The policy moves the end effector toward a sampled target pose. This is a recording only: no success rate or position error was measured, so there is nothing here to compare with.
+`Isaac-Reach-UR10-v0`, rsl_rl PPO, 1024 environments, 200 iterations, one seed. The policy moves the end effector toward a sampled target pose. A short evaluation (256 environments, 1500 steps, one seed; the `Play` version of the task) gives an end-effector position error of **4.2 cm** and orientation error of 0.17 rad, with every environment running to the time limit. This is not a success rate, and there is no baseline to compare with. The evaluation script is `scripts/eval_policy.py` in [isaac-sim-robots](https://github.com/darshmenon/isaac-sim-robots).
 
 ![UR10 reach](docs/ur10_reach.gif)
 
@@ -137,7 +150,7 @@ pip install -r requirements.txt
 ## Train
 
 ```bash
-# Headless (faster)
+# Without a window (faster)
 python train.py --headless --timesteps 1000000
 
 # With GUI
@@ -156,7 +169,7 @@ Checkpoints saved to `models/`. Best model: `models/best_model.zip`.
 ```bash
 python run_policy.py --model models/best_model.zip --episodes 10
 
-# Headless inference
+# Without a window
 python run_policy.py --model models/best_model.zip --headless
 ```
 
